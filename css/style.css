@@ -1,0 +1,494 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 0;
+    
+}
+.head.contenedor {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 40px;
+}
+.head {
+    text-align: left;
+    padding: 0;  
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    color: aliceblue;
+}
+
+.head h1 {
+    font-size: 3.5rem;
+}
+
+.head span {
+    font-size: 2rem;
+}
+
+header {
+    height: 100vh;
+    background-image: url(https://static.nationalgeographicla.com/files/styles/image_3200/public/nationalgeographic2801253_1.jpg?w=1900&h=1257);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}   
+
+.titulo {
+    display: flex;
+    font-size: 5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    overflow: hidden;
+}
+
+.text-part {
+    display: inline-block;
+    position: relative;
+    transform: translateX(0);
+    animation-duration: 1.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+.text-part.left {
+    transform: translateX(-200%);
+    animation-name: slide-in-left;
+}
+
+.text-part.right {
+    transform: translateX(200%);
+    animation-name: slide-in-right;
+}
+
+@keyframes slide-in-left {
+    0% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+    0% { transform: translateX(200%); }
+    100% { transform: translateX(0); }
+}
+
+.hamburger {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background-color: aliceblue;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+.hamburger:hover {
+    box-shadow: 0 8px 16px rgba(185, 2, 115, 0.2);
+    background-color: rgb(92, 3, 87);
+}
+
+.menu-navegacion {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 16vw;
+    height: 100%;
+    background-image: linear-gradient(180deg,
+        #000000 0%,
+    #1a1a1a 25%,
+    #333333 50%,
+    #666666 75%,
+    #999999 100%
+    );
+    display: flex;
+    flex-direction: column;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    justify-content: space-evenly;
+    align-items: center;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.15),
+        0 0 20px 2px rgba(255, 255, 255, 0.4),
+        0 0 60px 10px rgba(245, 244, 245, 0.25);
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(110%);
+    z-index: 998;
+}
+
+.spread {
+    transform: translateX(0);
+}
+
+.menu-navegacion a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: color 0.3s ease-in-out;
+}
+
+.menu-navegacion a:hover {
+    color: rgb(200, 100, 255);
+}
+
+.subtitulo {
+    text-align: center;
+    font-weight: 300;
+    font-size: 40px;
+    color: rgb(92, 23, 109);
+    margin-bottom: 40px;
+}
+
+.gallery .subtitulo {
+    padding-top: 50px;
+}
+
+.contenedor-servicio {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: nowrap;
+}
+
+.contenedor-servicio img {
+    width: 45%;
+    height: 750px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    box-shadow:
+        4px 4px 20px rgba(249, 248, 250, 0.3),
+        8px 8px 50px rgba(120, 0, 200, 0.15);
+}
+
+.checklist-servicio {
+    width: 55%;
+}
+
+.service {
+    margin-top: 20px;
+}
+
+.n-services {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(92, 23, 109);
+}
+
+.number {
+    display: inline-flex;
+    background-image: linear-gradient(135deg, #ffffff 0%, #ffffff 60%, #949391 100%);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: rgb(0, 0, 0);
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .menu-navegacion {
+        width: 60vw;
+    }
+
+    .titulo {
+        font-size: 2.5rem;
+    }
+
+    .contenedor-servicio {
+        flex-direction: column;
+    }
+
+    .contenedor-servicio img,
+    .checklist-servicio {
+        width: 100%;
+    }
+}
+
+
+
+
+.hamburger{
+    border-radius: 100px;
+    box-shadow: #000000;
+}
+
+.contenedor-galeria {
+    display: grid;
+     background-color: #949391;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px;
+    background-color: transparent;
+}
+
+.img-galeria {
+    object-fit: cover;
+    background-color: #949391;
+    width: 100%;
+    height: 220px;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    cursor: zoom-in;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.img-galeria:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.imagen-light {
+position: fixed;
+background-color: rgba(0, 0, 0, 0.6);
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+transform: translate(100%);
+transition: transform  0.2s ease-in-out;
+}
+
+.show{
+    transform: translate(0);
+}
+
+.agregar-imagen{
+    object-fit: cover;
+    width: 60%;
+    border-radius: 10px;
+    transform: scale(0);
+    transition: transform 0.3s 0.2s;
+}
+
+.showImage{
+    transform: scale(1);
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+
+
+.experts{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.cont-expert{
+width: 30%;
+text-align: center;
+margin-bottom: 20px;
+}
+
+.cont-expert img{
+    width: 50%;
+    display: block;
+    margin: auto;
+}
+
+.n-expert{
+    display: inline-block;
+    margin-top: 20px;
+    width: 100%;
+    font-weight: 400;
+}
+
+footer{
+    background-color: rgba(28, 28, 28, 0.8);
+    padding-bottom: 0.1px;
+
+}
+
+.footer-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 60px;
+    padding-bottom: 40px;
+}
+
+.contact-us{
+    width: 40%;
+    color: rgb(255, 255, 255);
+}
+.brand{
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+.brand + p{
+    font-weight: 500;
+}
+
+.social-media{
+    width: 50%;
+    display: flex;
+    justify-content: flex-end;
+}
+.social-media-icon{
+    display:inline-block;
+    margin-left: 20px;
+    width: 60px;
+    height: 60px;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    text-align: center;
+}
+ 
+.social-media-icon:hover{
+    background-color: aliceblue;
+    color: #670685;
+}
+.social-media-icon i{
+    font-size: 45px;
+    line-height: 60px;
+}
+.line{
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 2px;
+    background: aliceblue;
+    margin-bottom: 60px;}
+
+
+
+h1 {
+  font-size: 9vmin;
+  color: rgb(255, 255, 255);
+  text-align: left;
+  font-family: Lato, sans-serif;
+  font-weight: 700;
+  margin: 1rem 0 1rem 2rem;
+}
+
+/* Typewriter effect 1 */
+@keyframes typing {
+  0.0000%, 27.3488% { content: "M"; }
+  1.1395%, 26.2093% { content: "M"; }
+  2.2791%, 25.0698% { content: "MU"; }
+  3.4186%, 23.9302% { content: "MUS"; }
+  4.5581%, 22.7907% { content: "MUSI"; }
+  5.6977%, 21.6512% { content: "MUSIC"; }
+  6.8372%, 20.5116% { content: "MUSIC "; }
+  7.9767%, 19.3721% { content: "MUSICA"; }
+  9.1163%, 18.2326% { content: "MUSICA "; }
+  10.2558%, 17.0930% { content: "MUSICA "; }
+
+  30.7674%, 51.2791% { content: "R"; }
+  31.9070%, 50.1395% { content: "R"; }
+  33.0465%, 49.0000% { content: "RI"; }
+  34.1860%, 47.8605% { content: "RIT"; }
+  35.3256%, 46.7209% { content: "RITM"; }
+  36.4651%, 45.5814% { content: "RITMO"; }
+  37.6047%, 44.4419% { content: "RITMOS"; }
+
+  54.6977%, 75.2093% { content: "S"; }
+  55.8372%, 74.0698% { content: "S"; }
+  56.9767%, 72.9302% { content: "SO"; }
+  58.1163%, 71.7907% { content: "SON"; }
+  59.2558%, 70.6512% { content: "SONI"; }
+  60.3953%, 69.5116% { content: "SONID"; }
+  61.5349%, 68.3721% { content: "SONIDO"; }
+
+  78.6279%, 96.8605% { content: "NI"; }
+  79.7674%, 95.7209% { content: "NIEL"; }
+  80.9070%, 94.5814% { content: "NIEL B"; }
+  82.0465%, 93.4419% { content: "NIEL BE"; }
+  83.1860%, 92.3023% { content: "NIEL BEATS"; }
+  84.3256%, 91.1628% { content: "NIEL BEATS"; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter {
+  --caret: currentcolor;
+}
+
+.typewriter::before {
+  content: "";
+  animation: typing 13.5s;
+}
+
+.typewriter::after {
+  content: "";
+  border-right: 1px solid var(--caret);
+  animation: blink 0.5s linear infinite;
+}
+
+.typewriter.thick::after {
+  border-right: 1ch solid var(--caret);
+}
+
+.typewriter.nocaret::after {
+  border-right: 0;
+}
+
+
+@media (prefers-reduced-motion) {
+  .typewriter::after {
+    animation: none;
+  }
+  
+  @keyframes sequencePopup {
+    0%, 100% { content: "developer"; }
+    25% { content: "writer"; }
+    50% { content: "reader"; }
+    75% { content: "human"; }
+  }
+
+  .typewriter::before {
+    content: "developer";
+    animation: sequencePopup 12s linear infinite;
+  }
+}
